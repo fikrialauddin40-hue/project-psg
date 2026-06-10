@@ -35,15 +35,18 @@ Aplikasi pencatatan laporan Praktik Kerja Lapangan (PKL) / Praktik Sistem Ganda 
 ├── profil.html           # Profil siswa
 ├── pengaturan.html       # Pengaturan
 ├── css/
-│   ├── style.css         # Stylesheet utama
-│   ├── dashboard.css
-│   ├── laporan.css
-│   └── dokumentasi.css
+│   ├── style.css         # Stylesheet utama & design system
+│   ├── dashboard.css     # Dashboard, stat cards, charts
+│   ├── laporan.css       # Form laporan, upload area
+│   ├── dokumentasi.css   # Galeri & lightbox dokumentasi
+│   ├── riwayat.css       # Filter, tabel, pagination
+│   ├── profil.css        # Header profil & avatar
+│   └── detail.css        # Detail laporan & lightbox
 ├── js/
-│   ├── app.js            # Aplikasi utama
-│   ├── dashboard.js      # Dashboard & grafik
-│   ├── laporan.js        # Form laporan
-│   └── dokumentasi.js    # Galeri dokumentasi
+│   ├── app.js            # Aplikasi utama (CRUD, export, auth)
+│   ├── dashboard.js      # Dashboard & grafik Chart.js
+│   ├── laporan.js        # Form laporan & auto-save
+│   └── dokumentasi.js    # Galeri dokumentasi & upload
 └── assets/
     ├── images/
     └── icons/
