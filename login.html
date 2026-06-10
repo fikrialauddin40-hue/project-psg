@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Login - Form Laporan Harian PSG</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-page::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.12), transparent 70%);
+      top: -100px;
+      left: -100px;
+    }
+
+    .login-page::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.1), transparent 70%);
+      bottom: -80px;
+      right: -80px;
+    }
+
+    .login-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .login-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .login-logo {
+      width: 56px;
+      height: 56px;
+      background: var(--primary-gradient);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: white;
+      margin: 0 auto 16px;
+    }
+
+    .login-header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #f1f5f9;
+      margin-bottom: 4px;
+    }
+
+    .login-header p {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .login-form .form-group {
+      margin-bottom: 18px;
+    }
+
+    .login-form .form-label {
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .login-form .form-input {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f1f5f9;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+    }
+
+    .login-form .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    .login-form .form-input::placeholder {
+      color: #64748b;
+    }
+
+    .login-form .form-checkbox {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .login-form .form-checkbox input {
+      accent-color: var(--primary);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary-gradient);
+      color: white;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+      transition: var(--transition);
+      margin-top: 8px;
+    }
+
+    .btn-login:hover {
+      box-shadow: 0 8px 30px rgba(37, 99, 235, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+      color: #475569;
+      font-size: 12px;
+    }
+
+    .login-divider::before,
+    .login-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-quick-login {
+      width: 100%;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 600;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-quick-login:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .login-role-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .role-btn {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+      transition: var(--transition);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .role-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+    }
+
+    .role-btn.active {
+      background: rgba(37, 99, 235, 0.15);
+      border-color: rgba(37, 99, 235, 0.3);
+      color: #60a5fa;
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .login-footer a {
+      color: #64748b;
+      font-size: 13px;
+      transition: var(--transition);
+    }
+
+    .login-footer a:hover {
+      color: #94a3b8;
+    }
+
+    @media (max-width: 480px) {
+      .login-card { padding: 28px 20px; }
+      .login-role-buttons { grid-template-columns: 1fr 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+    </div>
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Memuat...</div>
+  </div>
+
+  <div class="login-page">
+    <div class="login-grid"></div>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="login-logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+          </div>
+          <h1>Masuk ke Akun</h1>
+          <p>Form Laporan Harian PSG</p>
+        </div>
+
+        <div class="login-role-buttons" id="roleButtons">
+          <button class="role-btn active" data-role="siswa" onclick="selectRole('siswa')">
+            🎓 Siswa
+          </button>
+          <button class="role-btn" data-role="pembimbing" onclick="selectRole('pembimbing')">
+            👨‍🏫 Pembimbing
+          </button>
+          <button class="role-btn" data-role="admin" onclick="selectRole('admin')">
+            ⚙️ Admin
+          </button>
+        </div>
+
+        <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Username / NISN</label>
+            <input class="form-input" type="text" id="username" placeholder="Masukkan NISN atau username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" type="password" id="password" placeholder="Masukkan password" required>
+          </div>
+          <div class="form-group d-flex-between">
+            <label class="form-checkbox">
+              <input type="checkbox" id="rememberMe" checked>
+              Ingat Saya
+            </label>
+          </div>
+          <button type="submit" class="btn-login">
+            Masuk
+          </button>
+        </form>
+
+        <div class="login-divider">atau</div>
+
+        <button class="btn-quick-login" onclick="App.quickLogin()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Masuk Sebagai Siswa (1 Klik)
+        </button>
+
+        <div class="login-footer">
+          <a href="index.html">Kembali ke Beranda</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let selectedRole = 'siswa';
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.role === role);
+      });
+      const input = document.getElementById('username');
+      if (role === 'siswa') {
+        input.placeholder = 'Masukkan NISN';
+      } else {
+        input.placeholder = 'Masukkan username';
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const remember = document.getElementById('rememberMe').checked;
+
+      if (!username || !password) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Validasi Gagal',
+          text: 'Silakan isi username dan password',
+          toast: true,
+          position: 'top-end',
+          showConfirmButton: false,
+          timer: 3000,
+        });
+        return;
+      }
+
+      // Create user data based on role
+      let userData = {
+        name: username,
+        nisn: selectedRole === 'siswa' ? username : '',
+        class: 'XII RPL 1',
+        major: 'Rekayasa Perangkat Lunak',
+        school: 'SMK Negeri 1 Malang',
+        psgPlace: 'PT. Teknologi Maju Indonesia',
+        mentor: 'Budi Santoso, S.Kom',
+        role: selectedRole,
+        photo: null,
+      };
+
+      if (selectedRole === 'pembimbing') {
+        userData.name = 'Budi Santoso, S.Kom';
+        userData.school = 'SMK Negeri 1 Malang';
+      } else if (selectedRole === 'admin') {
+        userData.name = 'Admin PSG';
+        userData.school = 'SMK Negeri 1 Malang';
+      }
+
+      if (remember) {
+        App.login(userData);
+      } else {
+        App.login(userData);
+      }
+    }
+  </script>
+</body>
+</html>

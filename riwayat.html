@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Riwayat Laporan - Form Laporan Harian PSG</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/riwayat.css">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></div>
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Memuat Riwayat...</div>
+  </div>
+
+  <div class="app-layout">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></div>
+        <span class="sidebar-brand">PSG Laporan</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section"><div class="nav-section-title">Utama</div>
+          <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Dashboard</span></a>
+          <a href="laporan.html" class="nav-item"><span class="nav-icon">📝</span><span class="nav-label">Buat Laporan</span></a>
+          <a href="riwayat.html" class="nav-item active"><span class="nav-icon">📋</span><span class="nav-label">Riwayat</span></a>
+          <a href="dokumentasi.html" class="nav-item"><span class="nav-icon">📸</span><span class="nav-label">Dokumentasi</span></a>
+        </div>
+        <div class="nav-section"><div class="nav-section-title">Akun</div>
+          <a href="profil.html" class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">Profil Saya</span></a>
+          <a href="pengaturan.html" class="nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Pengaturan</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user"><div class="sidebar-user-avatar" id="sidebarAvatar">A</div>
+          <div class="sidebar-user-info"><div class="user-name" id="sidebarName">Ahmad Fauzi</div><div class="user-role" id="sidebarRole">Siswa</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="icon-btn" id="mobileSidebarToggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+          <button class="icon-btn" id="sidebarToggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg></button>
+        </div>
+        <div class="navbar-right">
+          <button class="icon-btn" onclick="handleExportExcel()" title="Export Excel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button class="icon-btn" onclick="window.print()" title="Cetak">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </button>
+          <button class="icon-btn" id="logoutBtn" title="Logout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header d-flex-between flex-wrap" style="gap:12px;">
+          <div>
+            <h1>📋 Riwayat Laporan</h1>
+            <p>Semua laporan kegiatan PKL / PSG Anda</p>
+          </div>
+          <a href="laporan.html" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Buat Laporan Baru
+          </a>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <input class="form-input" type="text" id="searchInput" placeholder="Cari laporan..." oninput="renderTable()">
+          <input class="form-input" type="month" id="monthFilter" onchange="renderTable()">
+          <select class="form-select" id="yearFilter" onchange="renderTable()" style="min-width:100px;">
+            <option value="">Semua Tahun</option>
+          </select>
+          <select class="form-select" id="statusFilter" onchange="renderTable()" style="min-width:120px;">
+            <option value="">Semua Status</option>
+            <option value="pending">Menunggu</option>
+            <option value="verified">Terverifikasi</option>
+            <option value="rejected">Ditolak</option>
+          </select>
+          <button class="btn btn-secondary" onclick="resetFilters()">Reset</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Tempat PSG</th>
+                <th>Aktivitas</th>
+                <th>Status</th>
+                <th>Dokumentasi</th>
+                <th class="no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted);">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex-between mt-20 flex-wrap" style="gap:12px;">
+          <span id="paginationInfo" style="font-size:13px;color:var(--text-muted);"></span>
+          <div class="d-flex gap-8" id="paginationButtons"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentPage = 1;
+    const perPage = 10;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(initPage, 600);
+    });
+
+    function initPage() {
+      const user = App.getUser();
+      if (user) {
+        document.getElementById('sidebarAvatar').textContent = (user.name || 'A')[0].toUpperCase();
+        document.getElementById('sidebarName').textContent = user.name || 'Ahmad Fauzi';
+        const roles = { siswa: 'Siswa', pembimbing: 'Pembimbing', admin: 'Admin' };
+        document.getElementById('sidebarRole').textContent = roles[user.role] || 'Siswa';
+      }
+
+      // Populate year filter
+      const yearSelect = document.getElementById('yearFilter');
+      const currentYear = new Date().getFullYear();
+      for (let y = currentYear; y >= currentYear - 3; y--) {
+        const opt = document.createElement('option');
+        opt.value = y;
+        opt.textContent = y;
+        yearSelect.appendChild(opt);
+      }
+
+      renderTable();
+    }
+
+    function renderTable() {
+      const reports = App.getReports();
+      const search = document.getElementById('searchInput').value;
+      const monthVal = document.getElementById('monthFilter').value;
+      const yearVal = document.getElementById('yearFilter').value;
+      const statusVal = document.getElementById('statusFilter').value;
+
+      let month = null, year = null;
+      if (monthVal) {
+        month = monthVal.split('-')[1];
+        year = monthVal.split('-')[0];
+      }
+
+      const filtered = App.filterReports(reports, {
+        search,
+        month: month || undefined,
+        year: year || yearVal || undefined,
+        status: statusVal || undefined,
+      });
+
+      const paginated = App.paginate(filtered, currentPage, perPage);
+      const tbody = document.getElementById('tableBody');
+
+      if (paginated.data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted);">
+          <div style="font-size:48px;margin-bottom:12px;">📋</div>
+          Tidak ada laporan ditemukan
+        </td></tr>`;
+        document.getElementById('paginationInfo').textContent = '';
+        document.getElementById('paginationButtons').innerHTML = '';
+        return;
+      }
+
+      const statusMap = { pending: 'Menunggu', verified: 'Terverifikasi', rejected: 'Ditolak' };
+      const statusClass = { pending: 'badge-warning', verified: 'badge-success', rejected: 'badge-danger' };
+
+      tbody.innerHTML = paginated.data.map(r => `
+        <tr style="cursor:pointer;" onclick="window.location.href='detail-laporan.html?id=${r.id}'">
+          <td style="font-weight:600;">${App.formatDate(r.date || r.createdAt, 'short')}</td>
+          <td>${r.psgPlace || '-'}</td>
+          <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.activity || '-'}</td>
+          <td><span class="badge ${statusClass[r.status] || 'badge-warning'}">${statusMap[r.status] || 'Menunggu'}</span></td>
+          <td>${r.photos && r.photos.length ? '📸 ' + r.photos.length : '-'}</td>
+          <td class="no-print">
+            <div class="action-btns">
+              <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();window.location.href='laporan.html?edit=${r.id}'">✏️</button>
+              <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();deleteReport('${r.id}')">🗑️</button>
+              <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();printReport('${r.id}')">🖨️</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('paginationInfo').textContent =
+        `Menampilkan ${(currentPage - 1) * perPage + 1}-${Math.min(currentPage * perPage, paginated.total)} dari ${paginated.total} laporan`;
+
+      renderPagination(paginated);
+    }
+
+    function renderPagination(paginated) {
+      const container = document.getElementById('paginationButtons');
+      let html = '';
+
+      if (paginated.hasPrev) {
+        html += `<button class="btn btn-sm btn-secondary" onclick="changePage(${currentPage - 1})">← Sebelumnya</button>`;
+      }
+
+      for (let i = 1; i <= paginated.totalPages; i++) {
+        if (i === currentPage) {
+          html += `<button class="btn btn-sm btn-primary">${i}</button>`;
+        } else if (i === 1 || i === paginated.totalPages || Math.abs(i - currentPage) <= 2) {
+          html += `<button class="btn btn-sm btn-ghost" onclick="changePage(${i})">${i}</button>`;
+        } else if (Math.abs(i - currentPage) === 3) {
+          html += `<span style="color:var(--text-muted);padding:0 4px;">...</span>`;
+        }
+      }
+
+      if (paginated.hasNext) {
+        html += `<button class="btn btn-sm btn-secondary" onclick="changePage(${currentPage + 1})">Selanjutnya →</button>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function changePage(page) {
+      currentPage = page;
+      renderTable();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('monthFilter').value = '';
+      document.getElementById('yearFilter').value = '';
+      document.getElementById('statusFilter').value = '';
+      currentPage = 1;
+      renderTable();
+    }
+
+    function deleteReport(id) {
+      App.confirmAction('Hapus Laporan?', 'Laporan yang dihapus tidak dapat dikembalikan.').then(result => {
+        if (result.isConfirmed) {
+          App.deleteReport(id);
+          renderTable();
+          Swal.fire({ icon: 'success', title: 'Laporan berhasil dihapus', toast: true, position: 'top-end', showConfirmButton: false, timer: 2000 });
+        }
+      });
+    }
+
+    function printReport(id) {
+      window.location.href = `detail-laporan.html?id=${id}&print=1`;
+    }
+
+    function handleExportExcel() {
+      const reports = App.getReports();
+      App.exportToExcel(reports);
+    }
+  </script>
+</body>
+</html>

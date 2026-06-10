@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pengaturan - Form Laporan Harian PSG</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-content { max-width:700px;margin:0 auto; }
+    .settings-section { margin-bottom:32px; }
+    .settings-item { display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);margin-bottom:8px;transition:var(--transition); }
+    .settings-item:hover { border-color:var(--primary); }
+    .settings-item .si-left { display:flex;align-items:center;gap:14px; }
+    .settings-item .si-icon { font-size:22px; }
+    .settings-item .si-title { font-size:14px;font-weight:600;color:var(--text-primary); }
+    .settings-item .si-desc { font-size:12px;color:var(--text-muted);margin-top:2px; }
+    .toggle-switch { width:48px;height:26px;background:var(--bg-glass-strong);border-radius:13px;position:relative;cursor:pointer;transition:var(--transition);border:1px solid var(--border-color);flex-shrink:0; }
+    .toggle-switch.active { background:var(--primary);border-color:var(--primary); }
+    .toggle-switch .toggle-knob { width:22px;height:22px;border-radius:50%;background:white;position:absolute;top:1px;left:1px;transition:var(--transition);box-shadow:0 2px 4px rgba(0,0,0,0.2); }
+    .toggle-switch.active .toggle-knob { left:calc(100% - 23px); }
+  </style>
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></div>
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Memuat Pengaturan...</div>
+  </div>
+
+  <div class="app-layout">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><div class="sidebar-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></div><span class="sidebar-brand">PSG Laporan</span></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section"><div class="nav-section-title">Utama</div>
+          <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Dashboard</span></a>
+          <a href="laporan.html" class="nav-item"><span class="nav-icon">📝</span><span class="nav-label">Buat Laporan</span></a>
+          <a href="riwayat.html" class="nav-item"><span class="nav-icon">📋</span><span class="nav-label">Riwayat</span></a>
+          <a href="dokumentasi.html" class="nav-item"><span class="nav-icon">📸</span><span class="nav-label">Dokumentasi</span></a>
+        </div>
+        <div class="nav-section"><div class="nav-section-title">Akun</div>
+          <a href="profil.html" class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">Profil Saya</span></a>
+          <a href="pengaturan.html" class="nav-item active"><span class="nav-icon">⚙️</span><span class="nav-label">Pengaturan</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer"><div class="sidebar-user"><div class="sidebar-user-avatar" id="sidebarAvatar">A</div><div class="sidebar-user-info"><div class="user-name" id="sidebarName">Ahmad Fauzi</div><div class="user-role" id="sidebarRole">Siswa</div></div></div></div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="icon-btn" id="mobileSidebarToggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+          <button class="icon-btn" id="sidebarToggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg></button>
+        </div>
+        <div class="navbar-right">
+          <button class="icon-btn" id="logoutBtn" title="Logout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header">
+          <h1>⚙️ Pengaturan</h1>
+          <p>Atur preferensi aplikasi Anda</p>
+        </div>
+
+        <!-- Tampilan -->
+        <div class="settings-section">
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:12px;">🎨 Tampilan</h3>
+          <div class="settings-item">
+            <div class="si-left">
+              <div class="si-icon">🌙</div>
+              <div>
+                <div class="si-title">Dark Mode</div>
+                <div class="si-desc">Ganti tema gelap/terang</div>
+              </div>
+            </div>
+            <div class="toggle-switch" id="darkModeToggle" onclick="toggleDarkMode()">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data -->
+        <div class="settings-section">
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:12px;">💾 Data</h3>
+          <div class="settings-item" onclick="handleBackup()" style="cursor:pointer;">
+            <div class="si-left">
+              <div class="si-icon">📤</div>
+              <div>
+                <div class="si-title">Backup Data</div>
+                <div class="si-desc">Download semua data laporan ke file JSON</div>
+              </div>
+            </div>
+            <span style="color:var(--primary);font-size:20px;">→</span>
+          </div>
+          <div class="settings-item" onclick="handleRestore()" style="cursor:pointer;">
+            <div class="si-left">
+              <div class="si-icon">📥</div>
+              <div>
+                <div class="si-title">Restore Data</div>
+                <div class="si-desc">Pulihkan data dari file backup</div>
+              </div>
+            </div>
+            <span style="color:var(--primary);font-size:20px;">→</span>
+          </div>
+          <div class="settings-item" onclick="handleReset()" style="cursor:pointer;">
+            <div class="si-left">
+              <div class="si-icon">🗑️</div>
+              <div>
+                <div class="si-title" style="color:var(--danger);">Reset Semua Data</div>
+                <div class="si-desc">Hapus semua laporan dan data (tidak bisa dikembalikan)</div>
+              </div>
+            </div>
+            <span style="color:var(--danger);font-size:20px;">→</span>
+          </div>
+        </div>
+
+        <!-- Akun -->
+        <div class="settings-section">
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:12px;">🔐 Akun</h3>
+          <div class="settings-item" onclick="handleChangePassword()" style="cursor:pointer;">
+            <div class="si-left">
+              <div class="si-icon">🔑</div>
+              <div>
+                <div class="si-title">Ganti Password</div>
+                <div class="si-desc">Perbarui password akun Anda</div>
+              </div>
+            </div>
+            <span style="color:var(--primary);font-size:20px;">→</span>
+          </div>
+          <div class="settings-item" onclick="App.logout()" style="cursor:pointer;">
+            <div class="si-left">
+              <div class="si-icon">🚪</div>
+              <div>
+                <div class="si-title" style="color:var(--danger);">Logout</div>
+                <div class="si-desc">Keluar dari aplikasi</div>
+              </div>
+            </div>
+            <span style="color:var(--danger);font-size:20px;">→</span>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="settings-section">
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:12px;">ℹ️ Informasi</h3>
+          <div class="card" style="padding:20px;">
+            <div style="font-size:13px;color:var(--text-muted);">
+              <div class="d-flex-between mb-8"><span>Aplikasi</span><span style="color:var(--text-primary);font-weight:600;">Form Laporan Harian PSG</span></div>
+              <div class="d-flex-between mb-8"><span>Versi</span><span style="color:var(--text-primary);font-weight:600;">1.0.0</span></div>
+              <div class="d-flex-between mb-8"><span>Penyimpanan</span><span style="color:var(--text-primary);font-weight:600;">LocalStorage</span></div>
+              <div class="d-flex-between"><span>Total Laporan</span><span style="color:var(--text-primary);font-weight:600;" id="totalReportsInfo">0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <input type="file" id="restoreFileInput" accept=".json" style="display:none" onchange="handleRestoreFile(event)">
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(initSettings, 600);
+    });
+
+    function initSettings() {
+      const user = App.getUser();
+      if (user) {
+        document.getElementById('sidebarAvatar').textContent = (user.name || 'A')[0].toUpperCase();
+        document.getElementById('sidebarName').textContent = user.name || 'Ahmad Fauzi';
+        const roles = { siswa: 'Siswa', pembimbing: 'Pembimbing', admin: 'Admin' };
+        document.getElementById('sidebarRole').textContent = roles[user.role] || 'Siswa';
+      }
+
+      const settings = App.getSettings();
+      const toggle = document.getElementById('darkModeToggle');
+      if (settings.darkMode) {
+        toggle.classList.add('active');
+      }
+
+      const total = App.getReports().length;
+      document.getElementById('totalReportsInfo').textContent = total;
+    }
+
+    function toggleDarkMode() {
+      App.toggleTheme();
+      const toggle = document.getElementById('darkModeToggle');
+      toggle.classList.toggle('active');
+    }
+
+    function handleBackup() {
+      App.backupData();
+      Swal.fire({ icon: 'success', title: 'Backup berhasil diunduh!', toast: true, position: 'top-end', showConfirmButton: false, timer: 2000 });
+    }
+
+    function handleRestore() {
+      document.getElementById('restoreFileInput').click();
+    }
+
+    function handleRestoreFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const success = App.restoreData(e.target.result);
+          if (success) {
+            Swal.fire({ icon: 'success', title: 'Data berhasil dipulihkan!', toast: true, position: 'top-end', showConfirmButton: false, timer: 2000 });
+            setTimeout(() => window.location.reload(), 1000);
+          } else {
+            Swal.fire({ icon: 'error', title: 'Gagal memulihkan data!', text: 'File backup tidak valid.' });
+          }
+        } catch (err) {
+          Swal.fire({ icon: 'error', title: 'Error', text: 'File backup tidak valid.' });
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function handleReset() {
+      Swal.fire({
+        title: 'Reset Semua Data?',
+        text: 'Semua laporan, dokumentasi, dan data akan dihapus permanen!',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#ef4444',
+        cancelButtonColor: '#64748b',
+        confirmButtonText: 'Ya, Reset!',
+        cancelButtonText: 'Batal',
+      }).then(result => {
+        if (result.isConfirmed) {
+          App.resetAllData();
+          Swal.fire({ icon: 'success', title: 'Semua data berhasil direset!', toast: true, position: 'top-end', showConfirmButton: false, timer: 2000 });
+          setTimeout(() => window.location.reload(), 1000);
+        }
+      });
+    }
+
+    function handleChangePassword() {
+      Swal.fire({
+        title: 'Ganti Password',
+        html: `
+          <input class="form-input" type="password" id="oldPass" placeholder="Password Lama" style="margin-bottom:8px;">
+          <input class="form-input" type="password" id="newPass" placeholder="Password Baru" style="margin-bottom:8px;">
+          <input class="form-input" type="password" id="confPass" placeholder="Konfirmasi Password Baru">
+        `,
+        confirmButtonText: 'Simpan',
+        confirmButtonColor: '#2563eb',
+        showCancelButton: true,
+        cancelButtonText: 'Batal',
+        preConfirm: () => {
+          const newPass = document.getElementById('newPass').value;
+          const confPass = document.getElementById('confPass').value;
+          if (newPass !== confPass) {
+            Swal.showValidationMessage('Password tidak cocok');
+          }
+          if (newPass.length < 6) {
+            Swal.showValidationMessage('Password minimal 6 karakter');
+          }
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          Swal.fire({ icon: 'success', title: 'Password berhasil diganti!', toast: true, position: 'top-end', showConfirmButton: false, timer: 2000 });
+        }
+      });
+    }
+  </script>
+</body>
+</html>

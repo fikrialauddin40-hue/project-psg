@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Detail Laporan - Form Laporan Harian PSG</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></div>
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Memuat Detail...</div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
+    <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('active')">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <div class="detail-container">
+    <div class="back-btn">
+      <button class="btn btn-ghost" onclick="goBack()">← Kembali</button>
+    </div>
+
+    <div class="card" id="detailContent">
+      <div class="card-header">
+        <div>
+          <h2 style="font-size:20px;font-weight:700;">📋 Detail Laporan</h2>
+          <p style="font-size:13px;color:var(--text-muted);" id="reportDate">-</p>
+        </div>
+        <span class="badge" id="reportStatus">-</span>
+      </div>
+      <div class="card-body">
+        <div id="detailInner">
+          <div style="text-align:center;padding:40px;color:var(--text-muted);">Memuat data...</div>
+        </div>
+      </div>
+      <div class="card-footer d-flex-between flex-wrap no-print" style="gap:8px;" id="detailActions">
+        <div class="d-flex gap-8">
+          <a href="#" class="btn btn-primary btn-sm" id="editBtn">✏️ Edit</a>
+          <button class="btn btn-danger btn-sm" onclick="deleteCurrentReport()">🗑️ Hapus</button>
+        </div>
+        <div class="d-flex gap-8">
+          <button class="btn btn-secondary btn-sm" onclick="exportPDF()">📄 Export PDF</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Cetak</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentReportId = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(loadDetail, 600);
+    });
+
+    function loadDetail() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      if (!id) {
+        document.getElementById('detailInner').innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);">Laporan tidak ditemukan</div>';
+        return;
+      }
+
+      currentReportId = id;
+      const report = App.getReport(id);
+      if (!report) {
+        document.getElementById('detailInner').innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);">Laporan tidak ditemukan</div>';
+        return;
+      }
+
+      // Auto print if requested
+      if (params.get('print') === '1') {
+        setTimeout(() => window.print(), 500);
+      }
+
+      const statusMap = { pending: 'Menunggu', verified: 'Terverifikasi', rejected: 'Ditolak' };
+      const statusClass = { pending: 'badge-warning', verified: 'badge-success', rejected: 'badge-danger' };
+
+      document.getElementById('reportDate').textContent = `${App.formatDate(report.date || report.createdAt)} • ${App.getWeekday(report.date || report.createdAt)}`;
+      document.getElementById('reportStatus').textContent = statusMap[report.status] || 'Menunggu';
+      document.getElementById('reportStatus').className = `badge ${statusClass[report.status] || 'badge-warning'}`;
+
+      document.getElementById('editBtn').href = `laporan.html?edit=${id}`;
+
+      // Photos
+      let photosHtml = '';
+      if (report.photos && report.photos.length > 0) {
+        photosHtml = `
+          <div class="detail-photo-grid">
+            ${report.photos.map((p, i) => `<div class="detail-photo-item" onclick="openLightbox('${p.dataUrl}')"><img src="${p.dataUrl}" alt="Foto ${i+1}"></div>`).join('')}
+          </div>
+        `;
+      } else {
+        photosHtml = '<span style="color:var(--text-muted);font-size:13px;">Tidak ada foto</span>';
+      }
+
+      document.getElementById('detailInner').innerHTML = `
+        <div class="detail-section">
+          <div class="detail-section-title">👤 Data Siswa</div>
+          <div class="detail-grid">
+            <div class="detail-item"><div class="label">Nama</div><div class="value">${report.name || '-'}</div></div>
+            <div class="detail-item"><div class="label">NISN</div><div class="value">${report.nisn || '-'}</div></div>
+            <div class="detail-item"><div class="label">Kelas</div><div class="value">${report.class || '-'}</div></div>
+            <div class="detail-item"><div class="label">Jurusan</div><div class="value">${report.major || '-'}</div></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">🏢 Data PSG</div>
+          <div class="detail-grid">
+            <div class="detail-item"><div class="label">Sekolah</div><div class="value">${report.school || '-'}</div></div>
+            <div class="detail-item"><div class="label">Tempat PSG</div><div class="value">${report.psgPlace || '-'}</div></div>
+            <div class="detail-item"><div class="label">Pembimbing</div><div class="value">${report.mentor || '-'}</div></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">⏰ Waktu</div>
+          <div class="detail-grid">
+            <div class="detail-item"><div class="label">Tanggal</div><div class="value">${App.formatDate(report.date || report.createdAt)}</div></div>
+            <div class="detail-item"><div class="label">Jam Masuk</div><div class="value">${report.timeIn || '-'}</div></div>
+            <div class="detail-item"><div class="label">Jam Pulang</div><div class="value">${report.timeOut || '-'}</div></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">💼 Kegiatan</div>
+          <div class="detail-item mb-16"><div class="label">Aktivitas</div><div class="value" style="white-space:pre-wrap;">${report.activity || '-'}</div></div>
+          <div class="detail-item"><div class="label">Hasil Pekerjaan</div><div class="value" style="white-space:pre-wrap;">${report.result || '-'}</div></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">🔧 Kendala & Solusi</div>
+          <div class="detail-grid">
+            <div class="detail-item"><div class="label">Kendala</div><div class="value" style="white-space:pre-wrap;">${report.obstacle || '-'}</div></div>
+            <div class="detail-item"><div class="label">Solusi</div><div class="value" style="white-space:pre-wrap;">${report.solution || '-'}</div></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">📌 Catatan</div>
+          <div style="white-space:pre-wrap;color:var(--text-primary);font-size:14px;">${report.notes || '-'}</div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">📸 Dokumentasi Foto</div>
+          ${photosHtml}
+        </div>
+        ${report.video ? `
+        <div class="detail-section">
+          <div class="detail-section-title">🎥 Video</div>
+          <video controls style="max-width:100%;border-radius:var(--radius-md);" src="${report.video.dataUrl}"></video>
+        </div>` : ''}
+        <div class="detail-section">
+          <div class="detail-section-title">ℹ️ Informasi</div>
+          <div class="detail-grid">
+            <div class="detail-item"><div class="label">ID Laporan</div><div class="value" style="font-size:12px;">${report.id}</div></div>
+            <div class="detail-item"><div class="label">Dibuat</div><div class="value" style="font-size:12px;">${App.formatDateTime(report.createdAt)}</div></div>
+            <div class="detail-item"><div class="label">Diperbarui</div><div class="value" style="font-size:12px;">${App.formatDateTime(report.updatedAt)}</div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function exportPDF() {
+      const report = App.getReport(currentReportId);
+      if (report) App.exportToPDF(`Laporan_${report.date || report.id}`, report);
+    }
+
+    function deleteCurrentReport() {
+      if (!currentReportId) return;
+      App.confirmAction('Hapus Laporan?', 'Laporan yang dihapus tidak dapat dikembalikan.').then(result => {
+        if (result.isConfirmed) {
+          App.deleteReport(currentReportId);
+          Swal.fire({ icon: 'success', title: 'Laporan berhasil dihapus', toast: true, position: 'top-end', showConfirmButton: false, timer: 2000 });
+          setTimeout(() => window.location.href = 'riwayat.html', 1000);
+        }
+      });
+    }
+
+    function goBack() {
+      const ref = document.referrer;
+      if (ref && ref.includes(window.location.host)) {
+        window.history.back();
+      } else {
+        window.location.href = 'riwayat.html';
+      }
+    }
+  </script>
+</body>
+</html>
